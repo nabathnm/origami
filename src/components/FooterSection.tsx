@@ -1,11 +1,24 @@
 import {
   imgGroup16,
   imgGroup17,
-  imgImage25,
   imgLocationOutline,
   imgRectangle29,
-  imgRectangle30,
 } from '../assets/figma';
+import {
+  FacebookIcon,
+  InstagramIcon,
+  ThreadsIcon,
+  TiktokIcon,
+  YoutubeIcon,
+} from './SocialIcons';
+
+const SOCIAL_ITEMS = [
+  { name: 'Instagram', Icon: InstagramIcon },
+  { name: 'YouTube', Icon: YoutubeIcon },
+  { name: 'Facebook', Icon: FacebookIcon },
+  { name: 'Threads', Icon: ThreadsIcon },
+  { name: 'TikTok', Icon: TiktokIcon },
+];
 
 type FooterSectionProps = {
   onNavigate: (sectionId: string) => void;
@@ -13,109 +26,114 @@ type FooterSectionProps = {
 
 export default function FooterSection({ onNavigate }: FooterSectionProps) {
   return (
-    <footer id="contact" aria-label="Origami Production Footer">
-      <div className="footer-bg" aria-hidden="true">
-        <img src={imgRectangle30} alt="" />
-      </div>
-
-      <div className="footer-content">
-        <div className="footer-logo">
-          <img src={imgRectangle29} alt="Origami Production Logo" />
-        </div>
-
-        {/* Column 1: Connect With Us */}
-        <h3 className="footer-col-heading footer-connect-heading">
-          Connect With us
-        </h3>
-
-        <div className="footer-icon-phone" aria-hidden="true">
-          <div className="footer-icon-phone-inner">
-            <img src={imgGroup16} alt="" className="mascot-layer-img" />
+    <footer id="contact" className="footer-section" aria-label="Origami Production Footer">
+      <div className="section-container">
+        <div className="footer-grid">
+          <div className="footer-logo">
+            <img src={imgRectangle29} alt="Origami Production Logo" />
           </div>
-        </div>
-        <div className="footer-phone-text">
-          <p>081234567890</p>
-          <p>081234567890</p>
-        </div>
 
-        <div className="footer-icon-mail" aria-hidden="true">
-          <div className="footer-icon-mail-inner">
-            <img src={imgGroup17} alt="" className="mascot-layer-img" />
+          {/* Column 1: Connect With Us */}
+          <div>
+            <h3 className="footer-col-heading">Connect With us</h3>
+
+            <div className="footer-contact-list">
+              <div className="footer-contact-row">
+                <div className="footer-icon-box" aria-hidden="true">
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      bottom: 0,
+                      left: '11.66%',
+                      right: '11.66%',
+                    }}
+                  >
+                    <img src={imgGroup16} alt="" className="mascot-layer-img" />
+                  </div>
+                </div>
+                <div className="footer-contact-text">
+                  <p>081234567890</p>
+                  <p>081234567890</p>
+                </div>
+              </div>
+
+              <div className="footer-contact-row">
+                <div className="footer-icon-box" aria-hidden="true">
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      right: 0,
+                      top: '13.44%',
+                      bottom: '13.44%',
+                    }}
+                  >
+                    <img src={imgGroup17} alt="" className="mascot-layer-img" />
+                  </div>
+                </div>
+                <a
+                  href="mailto:origamigamings@co.id"
+                  className="footer-email-link"
+                >
+                  origamigamings@co.id
+                </a>
+              </div>
+
+              <div className="footer-contact-row">
+                <div className="footer-icon-box" aria-hidden="true">
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '8.33%',
+                      bottom: '4.17%',
+                      left: '20.83%',
+                      right: '20.83%',
+                    }}
+                  >
+                    <img
+                      src={imgLocationOutline}
+                      alt=""
+                      className="mascot-layer-img"
+                    />
+                  </div>
+                </div>
+                <div className="footer-contact-text">
+                  <p>Origami Production</p>
+                  <p>
+                    Jl. Ngagel Dadi I No.46, Ngagelrejo, Kec. Wonokromo,
+                    Surabaya, Jawa Timur 60245
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <a
-          href="mailto:origamigamings@co.id"
-          className="footer-email-link"
-        >
-          origamigamings@co.id
-        </a>
 
-        <div className="footer-icon-location" aria-hidden="true">
-          <div className="footer-icon-location-inner">
-            <img src={imgLocationOutline} alt="" className="mascot-layer-img" />
+          {/* Column 3: Follow Our Social Media */}
+          <div>
+            <h3 className="footer-col-heading">follow Our Social Media</h3>
+            <div className="footer-social-list" aria-label="Social media">
+              {SOCIAL_ITEMS.map(({ name, Icon }) => (
+                <button
+                  key={name}
+                  type="button"
+                  className="footer-social-btn"
+                  aria-label={`${name} Origami Production`}
+                  title={name}
+                >
+                  <Icon className="footer-social-icon" strokeWidth={1.85} />
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="footer-address-text">
-          <p>Origami Production</p>
-          <p>
-            Jl. Ngagel Dadi I No.46, Ngagelrejo, Kec. Wonokromo, Surabaya, Jawa
-            Timur 60245
-          </p>
-        </div>
-
-        {/* Column 2: Overview */}
-        <h3 className="footer-col-heading footer-overview-heading">Overview</h3>
-        <button
-          type="button"
-          className="footer-overview-link"
-          style={{ top: 3797, width: 72, height: 25 }}
-          onClick={() => onNavigate('home')}
-        >
-          HOME
-        </button>
-        <button
-          type="button"
-          className="footer-overview-link"
-          style={{ top: 3861, width: 110, height: 25 }}
-          onClick={() => onNavigate('why-origami')}
-        >
-          ABOUT US
-        </button>
-        <button
-          type="button"
-          className="footer-overview-link"
-          style={{ top: 3925, width: 183, height: 25 }}
-          onClick={() => onNavigate('capabilities')}
-        >
-          OUR SERVICES
-        </button>
-        <button
-          type="button"
-          className="footer-overview-link"
-          style={{ top: 3989, width: 169, height: 25 }}
-          onClick={() => onNavigate('portfolio')}
-        >
-          PORTOFOLIO
-        </button>
-
-        {/* Column 3: Follow Our Social Media */}
-        <h3 className="footer-col-heading footer-social-heading">
-          follow Our Social Media
-        </h3>
-        <div className="footer-social-strip">
-          <img src={imgImage25} alt="Social media icons" />
         </div>
 
         {/* Bottom Tagline */}
-        <p className="footer-tagline-item" style={{ left: 157 }}>
-          DREAM
-        </p>
-        <p className="footer-tagline-item" style={{ left: 649 }}>
-          CREATE
-        </p>
-        <p className="footer-tagline-item" style={{ left: 1141 }}>
-          EXECUTE
-        </p>
+        <div className="footer-tagline-row">
+          <p className="footer-tagline-item">DREAM</p>
+          <p className="footer-tagline-item">CREATE</p>
+          <p className="footer-tagline-item">EXECUTE</p>
+        </div>
 
         {/* Copyright */}
         <p className="footer-copyright">

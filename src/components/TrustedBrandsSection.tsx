@@ -26,39 +26,42 @@ import {
 
 function BrandRow1Group() {
   return (
-    <div
-      className="logo-marquee-group"
-      style={{ width: 1940, height: 231 }}
-    >
-      <div className="logo-item" style={{ left: 0, top: 79, width: 133.892, height: 72 }}>
+    <div className="logo-marquee-group">
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(78px, 9.3vw, 133.892px)', aspectRatio: '133.892 / 72' }}
+      >
         <img src={imgKratinGdaeng2} alt="Kratingdaeng" />
       </div>
-      <div className="logo-item" style={{ left: 227, top: 0, width: 181, height: 230 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(102px, 12.57vw, 181px)', aspectRatio: '181 / 230' }}
+      >
         <img src={imgImage8} alt="Taco" style={{ objectFit: 'fill', objectPosition: 'bottom' }} />
       </div>
       <div
-        className="logo-item"
+        className="logo-box"
         style={{
-          left: 503,
-          top: 75.19,
-          width: 204.063,
-          height: 79.562,
+          width: 'clamp(114px, 14.17vw, 204.063px)',
+          aspectRatio: '204.063 / 79.562',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        <div style={{ transform: 'rotate(-0.51deg)', width: 203.38, height: 77.757, position: 'relative' }}>
-          <img
-            src={imgUnion2}
-            alt="Advanta"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
-        </div>
+        <img
+          src={imgUnion2}
+          alt="Advanta"
+          style={{ transform: 'rotate(-0.51deg)', width: '99.66%', height: '97.73%' }}
+        />
       </div>
       <div
-        className="logo-item"
-        style={{ left: 802.06, top: 77, width: 195, height: 76, overflow: 'hidden' }}
+        className="logo-box"
+        style={{
+          width: 'clamp(110px, 13.54vw, 195px)',
+          aspectRatio: '195 / 76',
+          overflow: 'hidden',
+        }}
       >
         <img
           src={imgBankRakyatIndonesiaBriLogoHorizontalWithFullNameWhite1010X512ZonalogoCom2}
@@ -74,14 +77,23 @@ function BrandRow1Group() {
           }}
         />
       </div>
-      <div className="logo-item" style={{ left: 1092.06, top: 29, width: 306, height: 172 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(168px, 21.25vw, 306px)', aspectRatio: '306 / 172' }}
+      >
         <img src={imgImage9} alt="Bioderma" />
       </div>
-      <div className="logo-item" style={{ left: 1493.06, top: 59, width: 110, height: 113 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(64px, 7.64vw, 110px)', aspectRatio: '110 / 113' }}
+      >
         <img src={imgImage10} alt="Client partner" />
       </div>
-      <div className="logo-item" style={{ left: 1698.06, top: 66, width: 147, height: 98 }}>
-        <img src={imgImage11} alt="Client partner" style={{ objectFit: 'fill', objectPosition: 'bottom' }} />
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(84px, 10.21vw, 147px)', aspectRatio: '147 / 98' }}
+      >
+        <img src={imgImage11} alt="Petrokimia Gresik" style={{ objectFit: 'fill', objectPosition: 'bottom' }} />
       </div>
     </div>
   );
@@ -89,29 +101,47 @@ function BrandRow1Group() {
 
 function BrandRow2Group() {
   return (
-    <div
-      className="logo-marquee-group"
-      style={{ width: 1930, height: 246 }}
-    >
-      <div className="logo-item" style={{ left: 0, top: 71, width: 146, height: 87 }}>
+    <div className="logo-marquee-group">
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(84px, 10.14vw, 146px)', aspectRatio: '146 / 87' }}
+      >
         <img src={imgImage16} alt="Petrosida Gresik" />
       </div>
-      <div className="logo-item" style={{ left: 224, top: 81, width: 200, height: 66 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(114px, 13.89vw, 200px)', aspectRatio: '200 / 66' }}
+      >
         <img src={imgImage17} alt="Antavaya" style={{ objectFit: 'fill', objectPosition: 'bottom' }} />
       </div>
-      <div className="logo-item" style={{ left: 481, top: 0, width: 246, height: 246 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(132px, 17.08vw, 246px)', aspectRatio: '1 / 1' }}
+      >
         <img src={imgImage18} alt="Hangry" />
       </div>
-      <div className="logo-item" style={{ left: 797, top: 83, width: 220, height: 80 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(122px, 15.28vw, 220px)', aspectRatio: '220 / 80' }}
+      >
         <img src={imgImage19} alt="PJB" />
       </div>
-      <div className="logo-item" style={{ left: 1117, top: 81, width: 281, height: 85 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(152px, 19.51vw, 281px)', aspectRatio: '281 / 85' }}
+      >
         <img src={imgFrame9} alt="Zoomlion" />
       </div>
-      <div className="logo-item" style={{ left: 1460, top: 64, width: 213, height: 119 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(118px, 14.79vw, 213px)', aspectRatio: '213 / 119' }}
+      >
         <img src={imgGroup61} alt="BAIC" />
       </div>
-      <div className="logo-item" style={{ left: 1692, top: 64, width: 173, height: 115 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(98px, 12.01vw, 173px)', aspectRatio: '173 / 115' }}
+      >
         <img src={imgMercedesBenzHartonoRayaMotorLogo1} alt="Mercedes-Benz" />
       </div>
     </div>
@@ -120,32 +150,53 @@ function BrandRow2Group() {
 
 function BrandRow3Group() {
   return (
-    <div
-      className="logo-marquee-group"
-      style={{ width: 1931, height: 173 }}
-    >
-      <div className="logo-item" style={{ left: 0, top: 38, width: 143, height: 97 }}>
+    <div className="logo-marquee-group">
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(82px, 9.93vw, 143px)', aspectRatio: '143 / 97' }}
+      >
         <img src={imgBpjsKesehatanLogoWhiteZonalogoCom1} alt="BPJS Kesehatan" />
       </div>
-      <div className="logo-item" style={{ left: 209, top: 34, width: 147, height: 104 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(84px, 10.21vw, 147px)', aspectRatio: '147 / 104' }}
+      >
         <img src={imgGroup31} alt="Wuling Motors" />
       </div>
-      <div className="logo-item" style={{ left: 470, top: 29, width: 78, height: 114 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(46px, 5.42vw, 78px)', aspectRatio: '78 / 114' }}
+      >
         <img src={imgImage20} alt="BPDP" />
       </div>
-      <div className="logo-item" style={{ left: 632, top: 26, width: 186, height: 121 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(104px, 12.92vw, 186px)', aspectRatio: '186 / 121' }}
+      >
         <img src={imgSkkMigasLogoWhite3154X2048ZonalogoCom1} alt="SKK Migas" />
       </div>
-      <div className="logo-item" style={{ left: 884, top: 24, width: 187, height: 125 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(104px, 12.99vw, 187px)', aspectRatio: '187 / 125' }}
+      >
         <img src={imgImage21} alt="Client partner" />
       </div>
-      <div className="logo-item" style={{ left: 1124, top: 41, width: 241, height: 91 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(132px, 16.74vw, 241px)', aspectRatio: '241 / 91' }}
+      >
         <img src={imgFordLogoWhite1359X512ZonalogoCom1} alt="Ford" />
       </div>
-      <div className="logo-item" style={{ left: 1408, top: 34, width: 260, height: 105 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(142px, 18.06vw, 260px)', aspectRatio: '260 / 105' }}
+      >
         <img src={imgImage22} alt="Client partner" />
       </div>
-      <div className="logo-item" style={{ left: 1711, top: 0, width: 180, height: 173 }}>
+      <div
+        className="logo-box"
+        style={{ width: 'clamp(100px, 12.5vw, 180px)', aspectRatio: '180 / 173' }}
+      >
         <img src={imgImage23} alt="Client partner" />
       </div>
     </div>
@@ -159,45 +210,52 @@ export default function TrustedBrandsSection() {
       className="trusted-section"
       aria-labelledby="trusted-brands-heading"
     >
-      <h2 id="trusted-brands-heading" className="section-heading trusted-heading">
-        TRUSTED BY LEADING BRAND
-      </h2>
-
-      {/* Row 1 */}
-      <div className="logo-marquee-row" style={{ top: 104, height: 231 }}>
-        <div
-          className="logo-marquee-track dir-left"
-          style={{ width: 3880, '--marquee-duration': '28s' } as CSSProperties}
-        >
-          <BrandRow1Group />
-          <BrandRow1Group />
-        </div>
+      <div className="section-container">
+        <h2 id="trusted-brands-heading" className="section-heading">
+          TRUSTED BY LEADING BRAND
+        </h2>
       </div>
 
-      {/* Row 2 */}
-      <div className="logo-marquee-row" style={{ top: 237, height: 246 }}>
-        <div
-          className="logo-marquee-track dir-right"
-          style={{ width: 3860, '--marquee-duration': '32s' } as CSSProperties}
-        >
-          <BrandRow2Group />
-          <BrandRow2Group />
+      <div className="trusted-marquees">
+        <div className="logo-marquee-row">
+          <div
+            className="logo-marquee-track dir-left"
+            style={{ '--marquee-duration': '28s' } as CSSProperties}
+          >
+            <BrandRow1Group />
+            <BrandRow1Group />
+          </div>
         </div>
-      </div>
 
-      {/* Row 3 */}
-      <div className="logo-marquee-row" style={{ top: 416, height: 173 }}>
         <div
-          className="logo-marquee-track dir-left"
-          style={{ width: 3862, '--marquee-duration': '30s' } as CSSProperties}
+          className="logo-marquee-row"
+          style={{ marginTop: 'clamp(-50px, -3.5vw, -32px)' }}
         >
-          <BrandRow3Group />
-          <BrandRow3Group />
+          <div
+            className="logo-marquee-track dir-right"
+            style={{ '--marquee-duration': '32s' } as CSSProperties}
+          >
+            <BrandRow2Group />
+            <BrandRow2Group />
+          </div>
         </div>
-      </div>
 
-      <div className="trusted-fade-left" aria-hidden="true" />
-      <div className="trusted-fade-right" aria-hidden="true" />
+        <div
+          className="logo-marquee-row"
+          style={{ marginTop: 'clamp(-36px, -2.5vw, -24px)' }}
+        >
+          <div
+            className="logo-marquee-track dir-left"
+            style={{ '--marquee-duration': '30s' } as CSSProperties}
+          >
+            <BrandRow3Group />
+            <BrandRow3Group />
+          </div>
+        </div>
+
+        <div className="trusted-fade-left" aria-hidden="true" />
+        <div className="trusted-fade-right" aria-hidden="true" />
+      </div>
     </section>
   );
 }

@@ -10,21 +10,6 @@ import WhatWeDoSection from './components/WhatWeDoSection';
 import WhyOrigamiSection from './components/WhyOrigamiSection';
 import './styles/home.css';
 
-function getSectionAnchorElement(sectionId: string): HTMLElement | null {
-  switch (sectionId) {
-    case 'why-origami':
-      return document.getElementById('why-origami-heading');
-    case 'capabilities':
-      return document.getElementById('capabilities-heading');
-    case 'portfolio':
-      return document.getElementById('selected-portfolio-heading');
-    case 'contact':
-      return document.querySelector('#contact .footer-bg');
-    default:
-      return document.getElementById(sectionId);
-  }
-}
-
 export default function App() {
   const [navVisible, setNavVisible] = useState(false);
   const [activeSection, setActiveSection] = useState<NavSection>('home');
@@ -35,14 +20,13 @@ export default function App() {
   useEffect(() => {
     const updateScrollState = () => {
       const y = window.scrollY;
-      const scale = Math.min(1, window.innerWidth / 1440);
-      setNavVisible(y >= 180 * scale);
+      setNavVisible(y >= 160);
 
-      const portfolioEl = getSectionAnchorElement('portfolio');
-      const capabilitiesEl = getSectionAnchorElement('capabilities');
-      const whyEl = getSectionAnchorElement('why-origami');
+      const portfolioEl = document.getElementById('portfolio');
+      const capabilitiesEl = document.getElementById('capabilities');
+      const whyEl = document.getElementById('why-origami');
 
-      const offset = 220 * scale;
+      const offset = 220;
       if (portfolioEl && portfolioEl.getBoundingClientRect().top <= offset) {
         setActiveSection('portfolio');
       } else if (
@@ -73,11 +57,11 @@ export default function App() {
         return;
       }
 
-      const target = getSectionAnchorElement(sectionId);
+      const target = document.getElementById(sectionId);
       if (target) {
-        const scale = Math.min(1, window.innerWidth / 1440);
-        const navHeight = window.innerWidth < 768 ? 64 : 97 * scale;
-        const padding = sectionId === 'contact' ? 0 : 28 * scale;
+        const navEl = document.querySelector<HTMLElement>('.navbar-wrapper');
+        const navHeight = navEl ? navEl.offsetHeight : 97;
+        const padding = sectionId === 'contact' ? 0 : 20;
         const y =
           target.getBoundingClientRect().top +
           window.scrollY -
@@ -108,18 +92,16 @@ export default function App() {
         />
 
         <div className="sheet-outer">
-          <div className="sheet-canvas">
-            <WhyOrigamiSection />
-            <WhatWeDoSection />
-            <CapabilitiesSection
-              highlightedIndex={highlightedCapability}
-              onSelectCapability={setHighlightedCapability}
-            />
-            <TrustedBrandsSection />
-            <SelectedPortfolioSection />
-            <MascotArtwork />
-            <FooterSection onNavigate={handleNavigate} />
-          </div>
+          <WhyOrigamiSection />
+          <WhatWeDoSection />
+          <CapabilitiesSection
+            highlightedIndex={highlightedCapability}
+            onSelectCapability={setHighlightedCapability}
+          />
+          <TrustedBrandsSection />
+          <SelectedPortfolioSection />
+          <MascotArtwork />
+          <FooterSection onNavigate={handleNavigate} />
         </div>
       </main>
     </div>

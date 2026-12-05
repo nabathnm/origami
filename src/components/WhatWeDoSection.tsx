@@ -3,16 +3,32 @@ import { imgImage4 } from '../assets/figma';
 
 type ServiceCard = {
   title: string;
-  left: number;
-  image?: string;
+  image: string;
+  isFigmaCrop?: boolean;
 };
 
 const CARDS: ServiceCard[] = [
-  { title: 'eXHIBITION & eXPO', left: 0, image: imgImage4 },
-  { title: 'SEMINAR & WEBINAR', left: 402 },
-  { title: 'cORPORATE GATHERING', left: 804 },
-  { title: 'lAUNCHING EVENT', left: 1206 },
-  { title: 'SHOW & CONCERT', left: 1608 },
+  {
+    title: 'eXHIBITION & eXPO',
+    image: imgImage4,
+    isFigmaCrop: true,
+  },
+  {
+    title: 'SEMINAR & WEBINAR',
+    image: 'https://picsum.photos/seed/origami-seminar/800/750',
+  },
+  {
+    title: 'cORPORATE GATHERING',
+    image: 'https://picsum.photos/seed/origami-corporate/800/750',
+  },
+  {
+    title: 'lAUNCHING EVENT',
+    image: 'https://picsum.photos/seed/origami-launching/800/750',
+  },
+  {
+    title: 'SHOW & CONCERT',
+    image: 'https://picsum.photos/seed/origami-concert/800/750',
+  },
 ];
 
 export default function WhatWeDoSection() {
@@ -43,37 +59,41 @@ export default function WhatWeDoSection() {
   };
 
   return (
-    <section id="what-we-do" aria-labelledby="what-we-do-heading">
-      <h2 id="what-we-do-heading" className="section-heading what-heading">
-        what we do
-      </h2>
+    <section
+      id="what-we-do"
+      className="what-section"
+      aria-labelledby="what-we-do-heading"
+    >
+      <div className="section-container">
+        <h2 id="what-we-do-heading" className="section-heading">
+          what we do
+        </h2>
+      </div>
 
-      <div
-        ref={scrollerRef}
-        className="what-scroll-container"
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={stopDrag}
-        onMouseLeave={stopDrag}
-      >
-        <div className="what-cards-track">
-          {CARDS.map((card) => (
-            <article
-              key={card.title}
-              className="what-card"
-              style={{ left: `${card.left}px` }}
-            >
-              {card.image && (
+      <div className="what-scroll-shell">
+        <div
+          ref={scrollerRef}
+          className="what-scroll-container"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={stopDrag}
+          onMouseLeave={stopDrag}
+        >
+          <div className="what-cards-track">
+            {CARDS.map((card) => (
+              <article key={card.title} className="what-card">
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="what-card-bg"
+                  loading={card.isFigmaCrop ? undefined : 'lazy'}
+                  decoding="async"
+                  className={`what-card-bg ${card.isFigmaCrop ? 'is-figma-crop' : ''}`}
                 />
-              )}
-              <div className="what-card-gradient" />
-              <p className="what-card-label">{card.title}</p>
-            </article>
-          ))}
+                <div className="what-card-gradient" />
+                <p className="what-card-label">{card.title}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

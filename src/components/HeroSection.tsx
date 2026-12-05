@@ -10,17 +10,21 @@ export default function HeroSection({
   onExploreWorksClick,
 }: HeroSectionProps) {
   return (
-    <section id="home" className="hero-sticky-outer" aria-label="Origami Production Hero">
-      <div className="hero-canvas">
-        <div className="hero-bg-wrap">
-          <img
-            src={imgImage2}
-            alt="Origami Production event atmosphere"
-            className="hero-bg-img"
-          />
-        </div>
+    <section
+      id="home"
+      className="hero-sticky-outer"
+      aria-label="Origami Production Hero"
+    >
+      <div className="hero-bg-wrap">
+        <img
+          src={imgImage2}
+          alt="Origami Production event atmosphere"
+          className="hero-bg-img"
+        />
+      </div>
 
-        <div className="hero-content">
+      <div className="hero-inner">
+        <div className="hero-content-stack">
           <h1 className="hero-title">
             <span>Siap Menjadi Partner </span>
             <span className="hero-title-highlight">Event </span>
@@ -35,21 +39,23 @@ export default function HeroSection({
             menciptakan event yang terencana dan berkesan.
           </p>
 
-          <button
-            type="button"
-            className="hero-cta-contact"
-            onClick={onContactClick}
-          >
-            <span>Contact us</span>
-          </button>
+          <div className="hero-actions">
+            <button
+              type="button"
+              className="hero-cta-contact"
+              onClick={onContactClick}
+            >
+              <span>Contact us</span>
+            </button>
 
-          <button
-            type="button"
-            className="hero-cta-works"
-            onClick={onExploreWorksClick}
-          >
-            <span>explore our works</span>
-          </button>
+            <button
+              type="button"
+              className="hero-cta-works"
+              onClick={onExploreWorksClick}
+            >
+              <span>explore our works</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
