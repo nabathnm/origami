@@ -101,7 +101,7 @@ export default function App() {
           <TrustedBrandsSection />
           <SelectedPortfolioSection />
           <MascotArtwork />
-          <FooterSection onNavigate={handleNavigate} />
+          <FooterSection />
         </div>
       </main>
     </div>

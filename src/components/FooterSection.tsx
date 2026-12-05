@@ -20,11 +20,7 @@ const SOCIAL_ITEMS = [
   { name: 'TikTok', Icon: TiktokIcon },
 ];
 
-type FooterSectionProps = {
-  onNavigate: (sectionId: string) => void;
-};
-
-export default function FooterSection({ onNavigate }: FooterSectionProps) {
+export default function FooterSection() {
   return (
     <footer id="contact" className="footer-section" aria-label="Origami Production Footer">
       <div className="section-container">
